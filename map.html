@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Adoption Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">PetAdopt</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="Adopt.html">Adopt</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="AboutUs.html">About Us</a></li>
+                <li><a href="map.html">Map</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Find Your New Best Friend</h1>
+        <p>Adopt a pet and give them a loving home.</p>
+        <button class="cta-button">View Pets</button>
+    </section>
+
+    <section class="pet-list">
+        <h2>Available Pets for Adoption</h2>
+        <div class="pet-container">
+            <!-- Your pet cards here -->
+        </div>
+    </section>
+
+    <!-- Interactive Map Section -->
+    <section class="map-section">
+        <h2>Find Pets Near You</h2>
+        <div id="map" style="height: 500px;"></div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 PetAdopt | All Rights Reserved</p>
+    </footer>
+
+    <script>
+    function initMap() {
+        var map = new google.maps.Map(document.getElementById('map'), {
+            zoom: 5, // Zoomed out so you can see all 3 cities
+            center: {lat: 22.9734, lng: 78.6569} // Center of India
+        });
+
+        // Delhi Pet
+        new google.maps.Marker({
+            position: {lat: 28.6139, lng: 77.2090},
+            map: map,
+            title: 'Pet in Delhi 🐶'
+        });
+
+        // Chennai Pet
+        new google.maps.Marker({
+            position: {lat: 13.0827, lng: 80.2707},
+            map: map,
+            title: 'Pet in Chennai 🐱'
+        });
+
+        // Ahmedabad Pet
+        new google.maps.Marker({
+            position: {lat: 23.0225, lng: 72.5714},
+            map: map,
+            title: 'Pet in Ahmedabad 🐾'
+        });
+    }
+</script>
+
+    <script async defer
+  src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDOJs3gLi__3PBcwU3ibzK8Dnb2wDOXKLw&callback=initMap">
+</script>
+
+</body>
+</html>

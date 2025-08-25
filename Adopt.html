@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adopt a Pet - PetAdopt</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Basic styling so you can see filtering effect */
+    .pet-card { border: 1px solid #ccc; padding: 10px; margin: 10px; display: inline-block; width: 200px; vertical-align: top; }
+    .hidden { display: none !important; }
+    .filter { margin: 20px 0; }
+    .filter label, .filter select, .filter button { margin-right: 10px; }
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; }
+    .modal-content { background: #fff; padding: 20px; border-radius: 8px; width: 300px; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">PetAdopt</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="Adopt.html" class="active">Adopt</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="map.html">Map</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="adopt-hero">
+    <h1>Adopt a Pet</h1>
+    <p>Give a loving home to a pet in need.</p>
+  </section>
+
+  <section class="filter">
+    <h2>Filter Pets</h2>
+    <form id="filterForm">
+      <label for="breed">Breed:</label>
+      <select id="breed" name="breed">
+        <option value="all">All Breeds</option>
+        <option value="labrador">Labrador</option>
+        <option value="beagle">Beagle</option>
+        <option value="indie">Indie</option>
+        <option value="mixed-breed">Mixed Breed</option>
+      </select>
+
+      <label for="age">Age:</label>
+      <select id="age" name="age">
+        <option value="all">All Ages</option>
+        <option value="puppy">Puppy</option>
+        <option value="adult">Adult</option>
+      </select>
+
+      <button type="submit" class="filter-button">Filter</button>
+    </form>
+  </section>
+
+  <section class="pet-list">
+    <h2>Available Pets for Adoption</h2>
+    <div class="pet-container">
+      <div class="pet-card" data-breed="indie" data-age="adult">
+        <img src="https://img.freepik.com/premium-photo/indian-street-brown-dog-rishikesh-india_262388-2321.jpg" alt="Max">
+        <h3>Max</h3>
+        <p>Max is a playful and friendly Indie.</p>
+        <p>Breed: Indie</p>
+        <p>Age: Adult</p>
+        <button class="adopt-button" data-pet="Max">Adopt Me</button>
+      </div>
+
+      <div class="pet-card" data-breed="indie" data-age="puppy">
+        <img src="https://pawstro.com//wp-content/uploads/2022/06/indiandog.jpg" alt="Bella">
+        <h3>Bella</h3>
+        <p>Bella is a sweet Indie who loves cuddles.</p>
+        <p>Breed: Indie</p>
+        <p>Age: Puppy</p>
+        <button class="adopt-button" data-pet="Bella">Adopt Me</button>
+      </div>
+
+      <div class="pet-card" data-breed="mixed-breed" data-age="puppy">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtfnZjep_ysN0Fe-2iGk2ilScS_AFbRLEbTQ&s" alt="Charlie">
+        <h3>Charlie</h3>
+        <p>Charlie is a curious Mixed Breed dog.</p>
+        <p>Breed: Mixed Breed</p>
+        <p>Age: Puppy</p>
+        <button class="adopt-button" data-pet="Charlie">Adopt Me</button>
+      </div>
+
+      <div class="pet-card" data-breed="mixed-breed" data-age="adult">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNUVgIGiajGePe6ayOyJQV81F7s22uRlTnNg&s" alt="Luna">
+        <h3>Luna</h3>
+        <p>Luna is a calm and loyal female dog.</p>
+        <p>Breed: Mixed Breed</p>
+        <p>Age: Adult</p>
+        <button class="adopt-button" data-pet="Luna">Adopt Me</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Adoption Modal -->
+  <div id="adoptModal" class="modal">
+    <div class="modal-content">
+      <h2 id="petName">Adopt a Pet</h2>
+      <form id="adoptForm">
+        <label for="name">Your Name:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Your Email:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="message">Why do you want to adopt?</label>
+        <textarea id="message" name="message" rows="3" required></textarea>
+
+        <div class="modal-buttons">
+          <button type="button" class="close-btn">Cancel</button>
+          <button type="submit" class="submit-btn">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2024 PetAdopt | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    // ---------- FILTER LOGIC ----------
+    const filterForm = document.getElementById("filterForm");
+    const petCards = document.querySelectorAll(".pet-card");
+
+    filterForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const selectedBreed = document.getElementById("breed").value.toLowerCase();
+      const selectedAge = document.getElementById("age").value.toLowerCase();
+
+      petCards.forEach(card => {
+        const breed = card.getAttribute("data-breed");
+        const age = card.getAttribute("data-age");
+
+        const matchBreed = (selectedBreed === "all" || breed === selectedBreed);
+        const matchAge = (selectedAge === "all" || age === selectedAge);
+
+        if (matchBreed && matchAge) {
+          card.classList.remove("hidden");
+        } else {
+          card.classList.add("hidden");
+        }
+      });
+    });
+
+    // ---------- MODAL LOGIC ----------
+    const modal = document.getElementById("adoptModal");
+    const closeBtn = document.querySelector(".close-btn");
+    const form = document.getElementById("adoptForm");
+    const petNameHeading = document.getElementById("petName");
+
+    document.querySelectorAll(".adopt-button").forEach(button => {
+      button.addEventListener("click", () => {
+        const petName = button.getAttribute("data-pet");
+        petNameHeading.textContent = `Adopt ${petName}`;
+        modal.style.display = "flex";
+      });
+    });
+
+    closeBtn.addEventListener("click", () => {
+      modal.style.display = "none";
+    });
+
+    window.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("Your adoption request has been submitted!");
+      modal.style.display = "none";
+      form.reset();
+    });
+  </script>
+</body>
+</html>
